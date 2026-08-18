@@ -1,6 +1,12 @@
 
 import React, { useEffect, useState } from 'react';
 
+/**
+ * Workouts component — lists available workouts and provides simple actions.
+ * Renders a responsive table; used in the frontend development UI.
+ * @component
+ */
+
 const Workouts = () => {
   const [workouts, setWorkouts] = useState([]);
   const endpoint = `https://${process.env.REACT_APP_CODESPACE_NAME}-8000.app.github.dev/api/workouts/`;

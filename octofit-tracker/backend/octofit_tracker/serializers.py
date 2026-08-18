@@ -1,3 +1,9 @@
+"""Serializers for OctoFit Tracker models.
+
+Each ModelSerializer maps model fields to JSON-friendly representations used by
+Django REST Framework viewsets.
+"""
+
 from rest_framework import serializers
 from .models import User, Team, Activity, Workout, Leaderboard
 

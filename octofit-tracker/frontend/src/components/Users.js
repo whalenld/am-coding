@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
 
+/**
+ * Users component — fetches and displays registered users and their teams.
+ * Shows name, email and team for each user.
+ * @component
+ */
+
 const Users = () => {
   const [users, setUsers] = useState([]);
   const endpoint = `https://${process.env.REACT_APP_CODESPACE_NAME}-8000.app.github.dev/api/users/`;

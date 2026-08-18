@@ -1,3 +1,9 @@
+"""Management command to populate the development database with sample data.
+
+This is intended for local development and tests: it clears existing records and
+creates example Teams, Users, Activities, Workouts, and Leaderboard entries.
+"""
+
 from django.core.management.base import BaseCommand
 from octofit_tracker.models import Team, User, Activity, Workout, Leaderboard
 from django.db import connection
@@ -6,6 +12,11 @@ class Command(BaseCommand):
     help = 'Populate the octofit_db database with test data'
 
     def handle(self, *args, **options):
+        """Populate the DB with seed data for development.
+
+        Clears existing objects and inserts a small, deterministic dataset so the
+        frontend and API have something to display during development.
+        """
         self.stdout.write('Clearing old data...')
         # Delete each object individually to avoid unhashable errors
         for model in [Leaderboard, Activity, Workout, User, Team]:
