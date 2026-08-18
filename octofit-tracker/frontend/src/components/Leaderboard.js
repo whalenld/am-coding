@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
 
+/**
+ * Leaderboard component — fetches and displays team rankings.
+ * Uses REACT_APP_CODESPACE_NAME to construct the development API endpoint.
+ * @component
+ */
+
 const Leaderboard = () => {
   const [leaders, setLeaders] = useState([]);
   const endpoint = `https://${process.env.REACT_APP_CODESPACE_NAME}-8000.app.github.dev/api/leaderboard/`;

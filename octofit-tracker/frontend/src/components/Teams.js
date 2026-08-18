@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
 
+/**
+ * Teams component — lists all teams fetched from the API.
+ * Displays a simple table of team names.
+ * @component
+ */
+
 const Teams = () => {
 
   const [teams, setTeams] = useState([]);

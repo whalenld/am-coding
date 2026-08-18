@@ -1,37 +1,48 @@
-<div align="center">
+# OctoFit Tracker
 
-# 🎉 Congratulations whalenld! 🎉
+A simple fitness tracking demo app (Django REST + React) used for learning and local development.
 
-<img src="https://octodex.github.com/images/welcometocat.png" height="200px" />
+This repository includes:
+- backend/ — Django project using Djongo (MongoDB-compatible ORM)
+- frontend/ — Create React App frontend consuming the REST API
 
-### 🌟 You've successfully completed the exercise! 🌟
+Quick start (development):
 
-## 🚀 Share Your Success!
+1. Backend virtualenv and requirements
+   - Create the Python venv:
+     python3 -m venv octofit-tracker/backend/venv
+   - Activate and install requirements:
+     source octofit-tracker/backend/venv/bin/activate
+     pip install -r octofit-tracker/backend/requirements.txt
 
-**Show off your new skills and inspire others!**
+2. Run backend (Django) on port 8000
+   - Ensure MongoDB is running (default port 27017)
+   - From repository root:
+     python octofit-tracker/backend/manage.py migrate
+     python octofit-tracker/backend/manage.py populate_db
+     python octofit-tracker/backend/manage.py runserver 8000
 
-<a href="https://twitter.com/intent/tweet?text=I%20just%20completed%20the%20%22Build%20Applications%20with%20GitHub%20Copilot%20Agent%20Mode%22%20GitHub%20Skills%20hands-on%20exercise!%20%F0%9F%8E%89%0A%0Ahttps%3A%2F%2Fgithub.com%2Fwhalenld%2Fam-coding%0A%0A%23GitHubSkills%20%23OpenSource%20%23GitHubLearn" target="_blank" rel="noopener noreferrer">
-  <img src="https://img.shields.io/badge/Share%20on%20X-1da1f2?style=for-the-badge&logo=x&logoColor=white" alt="Share on X" />
-</a>
-<a href="https://bsky.app/intent/compose?text=I%20just%20completed%20the%20%22Build%20Applications%20with%20GitHub%20Copilot%20Agent%20Mode%22%20GitHub%20Skills%20hands-on%20exercise!%20%F0%9F%8E%89%0A%0Ahttps%3A%2F%2Fgithub.com%2Fwhalenld%2Fam-coding%0A%0A%23GitHubSkills%20%23OpenSource%20%23GitHubLearn" target="_blank" rel="noopener noreferrer">
-  <img src="https://img.shields.io/badge/Share%20on%20Bluesky-0085ff?style=for-the-badge&logo=bluesky&logoColor=white" alt="Share on Bluesky" />
-</a>
-<a href="https://www.linkedin.com/feed/?shareActive=true&text=I%20just%20completed%20the%20%22Build%20Applications%20with%20GitHub%20Copilot%20Agent%20Mode%22%20GitHub%20Skills%20hands-on%20exercise!%20%F0%9F%8E%89%0A%0Ahttps%3A%2F%2Fgithub.com%2Fwhalenld%2Fam-coding%0A%0A%23GitHubSkills%20%23OpenSource%20%23GitHubLearn" target="_blank" rel="noopener noreferrer">
-  <img src="https://img.shields.io/badge/Share%20on%20LinkedIn-0077b5?style=for-the-badge&logo=linkedin&logoColor=white" alt="Share on LinkedIn" />
-</a>
+3. Run frontend (React) on port 3000
+   - In octofit-tracker/frontend/:
+     npm install
+     REACT_APP_CODESPACE_NAME=<your-codespace-name> npm start
+   - Frontend expects REACT_APP_CODESPACE_NAME in dev to construct the API host when running in Codespaces.
 
-### 🎯 What's Next?
+Ports to forward for development (do not change):
+- 8000 (backend)
+- 3000 (frontend)
+- 27017 (MongoDB, private)
 
-**Keep the momentum going!**
+Database seeding:
+- A management command populate_db exists to insert example teams, users, activities, workouts and leaderboard entries:
+  python octofit-tracker/backend/manage.py populate_db
 
-[![](https://img.shields.io/badge/Return%20to%20Exercise-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/whalenld/am-coding/issues/1)
-[![GitHub Skills](https://img.shields.io/badge/Explore%20GitHub%20Skills-000000?style=for-the-badge&logo=github&logoColor=white)](https://learn.github.com/skills))
+Notes:
+- The backend uses Djongo so MongoDB must be available during development.
+- Use Django ORM and management commands rather than direct MongoDB scripts for schema/data.
 
-*There's no better way to learn than building things!* 🚀
+Contributing:
+- Update documentation with any breaking changes to run steps or environment variables.
+- Keep README instructions aligned with the content in octofit-tracker/backend/ and octofit-tracker/frontend/.
 
-</div>
-
----
-
-&copy; 2025 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
-
+License: MIT

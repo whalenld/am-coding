@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
 
+/**
+ * RegistrationForm component — handles user registration via the API.
+ * Submits username/email/password to the backend registration endpoint.
+ * Displays success or error messages based on response.
+ * @component
+ */
+
 const RegistrationForm = () => {
   const [form, setForm] = useState({ username: '', email: '', password1: '', password2: '' });
   const [message, setMessage] = useState('');

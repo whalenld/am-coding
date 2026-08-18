@@ -1,3 +1,8 @@
+"""OctoFit Tracker models.
+
+Defines Team, User, Activity, Workout, and Leaderboard models using Djongo.
+These models use ObjectId primary keys to match the MongoDB-backed Djongo setup.
+"""
 
 from djongo import models
 from bson import ObjectId

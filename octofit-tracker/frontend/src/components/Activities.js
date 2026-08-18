@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from 'react';
 
+/**
+ * Activities component — fetches and displays recent user activities.
+ * Expects REACT_APP_CODESPACE_NAME to be set in environment for the dev API endpoint.
+ * Renders a table of activities with user, type, duration, and date columns.
+ * @component
+ */
+
 const Activities = () => {
   const [activities, setActivities] = useState([]);
   const endpoint = `https://${process.env.REACT_APP_CODESPACE_NAME}-8000.app.github.dev/api/activities/`;
